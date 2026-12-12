@@ -57,7 +57,7 @@ def generar_respuesta_rag(pregunta_usuario, df_recuperado, cliente):
             {"role": "system", "content": PROMPT_SISTEMA},
             {"role": "user", "content": prompt_usuario}
         ],
-        temperature=0.0
+        temperature=0.3
     )
     
     return respuesta.choices[0].message.content

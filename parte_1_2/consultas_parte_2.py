@@ -42,12 +42,14 @@ def query_comparacion_partidos(tema_a_buscar, modelo_e5):
 
     query_contraste = f"""
     MATCH (?party :PoliticalParty)<-[:Represents]-(?pos :Position)<-[:DeliveredBy]-(?i :Intervention)-[:HasEmbedding]->(?emb :Embedding)
+
     LET ?dist = COSINE_DISTANCE(?q, ?emb.value)
     ORDER BY ?dist ASC
+    
     RETURN DISTINCT
-        ?party.name AS ?Partido,
-        ?i.transcription AS ?Texto,
-        ?i.context AS ?Contexto,
+        ?party.name AS ?partido_politico,
+        ?i.transcription AS ?texto_intervencion,
+        ?i.context AS ?contexto_intervencion,
         ?dist AS ?score_similitud
     LIMIT {TOP_K}
     """

@@ -10,6 +10,6 @@ Reglas estrictas:
 3. Solo si después de un análisis exhaustivo el contexto no tiene absolutamente ninguna relación con la temática de la pregunta, responde: "El contexto recuperado no contiene información suficiente para responder a esta pregunta."
 """
 
-TOP_K = 10
+TOP_K = 5
 
-API_KEY = ""
+API_KEY = "" 

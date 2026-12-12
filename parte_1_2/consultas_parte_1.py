@@ -12,7 +12,9 @@ def recuperar_top_k(pregunta_usuario, modelo_e5):
     query_rag = f"""
     CALL HNSW_TOP_K("idx_congreso", ?vector_q, ?top_k, 100)
     YIELD ?object AS ?nodo_embedding, ?distance AS ?distancia
+
     MATCH (?intervencion :Intervention)-[:HasEmbedding]->(?nodo_embedding)
+    
     ORDER BY ?distancia ASC
     RETURN 
         ?intervencion.transcription AS ?texto_intervencion, 

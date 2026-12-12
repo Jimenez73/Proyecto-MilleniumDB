@@ -26,6 +26,7 @@ Proyecto desarrollado en equipo de dos integrantes:
 
 ## Estructura del Repositorio
 
+* `parte_0/` — Creación del índice HNSW y verificación.
 * `parte_1-2/` — Códigos de implementación, consultas en MillenniumDB y respuestas generadas para las estrategias de RAG denso y GraphRAG.
 * `parte_3/` — Códigos del recuperador *sparse* e híbrido (fusión y *rerank*), junto con las respuestas obtenidas para cada pregunta.
 * `etc/` — Ayudas varias para el uso de MillenniumDB y el grafo.
